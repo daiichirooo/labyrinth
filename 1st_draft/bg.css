@@ -1,0 +1,77 @@
+:root{
+    --bg:#fff;
+    --text:#0b0b0c;
+}
+
+*{box-sizing: border-box;}
+
+html,body{
+    height: 100%;
+}
+
+body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+}
+
+
+.bg{
+    position: fixed;
+    inset: -40%;
+    z-index: 0;
+    pointer-events: none;
+
+    background-color: transparent;
+    background-image: none;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    filter: blur(64px) saturate(135%);
+    opacity: 0.42;
+    transform: translate3d(0,0,0) scale(1.2) rotate(0deg);
+    animation: bgFloat 10s ease-in-out infinite alternate;
+    will-change: transform, filter;
+}
+
+@keyframes bgFloat{
+  0%{
+    transform:
+      translate3d(calc(-8% + var(--mx, 0px)), calc(-6% + var(--my, 0px)), 0)
+      scale(1.18) rotate(-40deg);
+    opacity: 0.58;
+    filter: blur(70px) saturate(120%);
+  }
+  50%{
+    transform:
+      translate3d(calc(6% + var(--mx, 0px)), calc(8% + var(--my, 0px)), 0)
+      scale(1.28) rotate(47deg);
+    opacity: 0.80;
+    filter: blur(58px) saturate(145%);
+  }
+  100%{
+    transform:
+      translate3d(calc(10% + var(--mx, 0px)), calc(-7% + var(--my, 0px)), 0)
+      scale(1.22) rotate(-44deg);
+    opacity: 0.60;
+    filter: blur(66px) saturate(135%);
+  }
+}
+
+
+
+
+body.bg-mix .bg{
+  background-image:
+    radial-gradient(60vmax 45vmax at 20% 30%, rgb(207, 158, 23), transparent 60%),
+    radial-gradient(55vmax 40vmax at 70% 40%, rgb(57, 119, 227), transparent 62%),
+    radial-gradient(70vmax 55vmax at 45% 80%, rgb(214, 91, 3), transparent 65%);
+  opacity: 0.42; 
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>main</title>
+    <link rel="stylesheet" href="main.css"/>
+</head>
+<body>
+    <div class="bg" aria-hidden="true"></div>
+    <main class="page">
+        <section class="paragraph">
+            <p id="excerpt" class="excerpt"></p>
+        </section>
+
+        <nav class="choices">
+            <a id="btn-left" class="cloud-btn" href="#"><span class="label"></span></a>
+            <a id="btn-center" class="cloud-btn" href="#"><span class="label"></span></a>
+            <a id="btn-right" class="cloud-btn" href="#"><span class="label"></span></a>
+        </nav>
+
+        <nav class="corner-nav" aria-label="Pages">
+            <a class="corner-btn" href="about.html" aria-label="About" title="About">i</a>
+
+            <div class="corner-right">
+                <a class="corner-btn" href="history.html" aria-label="History" title="History">⟲</a>
+                <a class="corner-btn" href="read.html" aria-label="Read" title="Read">≡</a>
+            </div>
+        </nav>
+    </main>
+
+    <script src="stories.js"></script>
+    <script src="fragments.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+:root{
+    --bg:#fff;
+    --text:#0b0b0c;
+    --muted: rgba(10,10,12,0.58);
+    --border: rgba(20,20,30,0.14);
+    --shadow-1: 0 14px 40px rgba(10,12,18,0.08);
+}
+
+*{ box-sizing: border-box; }
+
+html,body{ height: 100%; }
+
+body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+}
+
+.page{
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 3vw, 44px);
+}
+
+.topbar{
+    position: fixed;
+    top: 18px;
+    right: clamp(18px, 4vw, 34px);
+    z-index: 6;
+
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.icon-btn{
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(0,0,0,0.10);
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(10px);
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    color: rgba(10,10,12,0.9);
+    cursor: pointer;
+    box-shadow: var(--shadow-1);
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.icon-btn svg{
+    transform: scaleX(-1);
+}
+
+
+.icon-btn:hover{ transform: translateY(-1px); border-color: rgba(0,0,0,0.16); }
+.icon-btn:active{ transform: translateY(0px) scale(0.98); }
+
+.content{
+    display: grid;
+    gap: clamp(18px, 3.2vw, 30px);
+    width: min(900px, 100%);
+    margin: 0 auto;
+    justify-items: center; 
+    text-align: left;    
+}
+
+
+.para{
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.18;
+    font-size: clamp(22px, 2.6vw, 44px);
+    max-width: 22em;
+
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(18px) scale(0.99);
+    transition:
+        opacity 650ms cubic-bezier(.2,.8,.2,1),
+        filter 650ms cubic-bezier(.2,.8,.2,1),
+        transform 650ms cubic-bezier(.2,.8,.2,1);
+    will-change: opacity, filter, transform;
+}
+
+.para.show{
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+}
+
+
+.hl{
+    padding: 0 .08em;
+    border-radius: .28em;
+}
+.hl-sand{ color: rgba(160, 110, 0, 0.96); }
+.hl-garden{ color: rgba(0, 120, 150, 0.96); }
+.hl-circular{ color: rgba(170, 60, 0, 0.96); }

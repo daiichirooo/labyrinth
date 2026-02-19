@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read</title>
+  <link rel="stylesheet" href="read.css" />
+</head>
+<body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <a class="icon-btn back" href="main.html" aria-label="Back to main">
+
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+
+        <nav class="tabs" aria-label="Stories">
+            <button class="tab" data-index="0" type="button">The Book of Sand</button>
+            <button class="tab" data-index="1" type="button">The Garden of Forking Paths</button>
+            <button class="tab" data-index="2" type="button">The Circular Ruins</button>
+        </nav>
+    </header>
+
+
+    <main class="reader" aria-live="polite">
+        <div id="track" class="track">
+            <article class="panel" data-work="sand">
+            <div class="story" id="story-sand"></div>
+            </article>
+
+            <article class="panel" data-work="garden">
+            <div class="story" id="story-garden"></div>
+            </article>
+
+            <article class="panel" data-work="circular">
+            <div class="story" id="story-circular"></div>
+            </article>
+        </div>
+    </main>
+
+    <script src="stories.js"></script>
+    <script src="read.js"></script>
+</body>
+</html>
